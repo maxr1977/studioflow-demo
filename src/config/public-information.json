@@ -1,0 +1,65 @@
+{
+  "siteUrl": "https://maxr1977.github.io/studioflow-demo/",
+  "reviewed": false,
+  "approvedLegalTextSha256": null,
+  "publicationApproved": false,
+  "publicSourceApproved": false,
+  "browserQaApproved": true,
+  "assetRightsApproved": true,
+  "operator": [
+    {
+      "key": "name",
+      "label": "Verantwortlicher",
+      "value": "Maksym Rechyn"
+    },
+    {
+      "key": "address",
+      "label": "Anschrift",
+      "value": "Wormser Landstraße 169\n67346 Speyer\nDeutschland"
+    },
+    {
+      "key": "email",
+      "label": "E-Mail",
+      "value": "maxr19777@gmail.com"
+    }
+  ],
+  "additional": [
+    {
+      "key": "supervisoryAuthority",
+      "label": "Datenschutzaufsicht",
+      "value": "Landesbeauftragter für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz — https://www.datenschutz.rlp.de/"
+    }
+  ],
+  "hosting": [
+    {
+      "key": "provider",
+      "label": "Hosting",
+      "value": "GitHub Pages; GitHub, Inc. / GitHub B.V. gemäß GitHub General Privacy Statement."
+    },
+    {
+      "key": "logs",
+      "label": "Zugriffsdaten",
+      "value": "GitHub dokumentiert die Speicherung von Besucher-IP-Adressen für Sicherheitszwecke. Allgemeine Anbieterangaben nennen außerdem technische Nutzungsdaten; ein vollständiges Pages-Logfeldschema ist nicht bestätigt."
+    },
+    {
+      "key": "retention",
+      "label": "Protokollspeicherung",
+      "value": "Keine konkrete Pages-IP-Speicherfrist in den geprüften Informationen genannt; keine erfundene Tageszahl."
+    },
+    {
+      "key": "recipients",
+      "label": "Empfänger und Rolle",
+      "value": "GitHub und eingesetzte Dienstleister. Kein kontospezifischer Auftragsverarbeitungsvertrag nachgewiesen."
+    },
+    {
+      "key": "transfers",
+      "label": "Übermittlungen",
+      "value": "Internationale Verarbeitung nach Anbieterangaben möglich; keine Zusage ausschließlich europäischer Verarbeitung."
+    },
+    {
+      "key": "contactProcessing",
+      "label": "Kontakt",
+      "value": "Persönliches Gmail-Konto; monatliche manuelle Prüfung nicht mehr benötigter beruflicher Korrespondenz gemäß genehmigter Portfolio-Praxis."
+    }
+  ]
+}

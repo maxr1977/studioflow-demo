@@ -1,0 +1,368 @@
+.shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: var(--navy);
+  color: #c6d3dd;
+  padding: 30px 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 2px 12px 40px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.brandMark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 41px;
+  height: 41px;
+  background: #c8e6df;
+  color: var(--navy);
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+}
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #a9bfca;
+  margin-top: 3px;
+  font-weight: 600;
+}
+.navLabel {
+  color: #9ab0c1;
+  text-transform: uppercase;
+  letter-spacing: 1.7px;
+  font-size: 10px;
+  font-weight: 750;
+  padding: 0 12px;
+  margin: 0 0 12px;
+}
+.navigation {
+  display: grid;
+  gap: 7px;
+}
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  min-height: 48px;
+  color: #b9c8d4;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 9px;
+}
+.navLink:hover {
+  background: #1d3046;
+  color: white;
+}
+.active {
+  background: #28445a;
+  color: white;
+}
+.navLink:focus-visible,
+.brand:focus-visible,
+.closeMenu:focus-visible {
+  outline-color: #9ee1d5;
+}
+.workspaceNote {
+  position: relative;
+  margin-top: auto;
+  border-top: 1px solid #30475a;
+  padding: 24px 10px 0;
+  font-size: 12px;
+  color: #b1c3cf;
+}
+.workspaceNote strong {
+  overflow-wrap: anywhere;
+  color: #d4e9e5;
+  font-size: 12px;
+}
+.workspaceNote p {
+  font-size: 11px;
+  margin: 9px 0 0;
+  line-height: 1.7;
+}
+.workspaceDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a5cec3;
+  margin-right: 8px;
+}
+.mainColumn {
+  min-width: 0;
+}
+.header {
+  height: 77px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.headerLeft,
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.headerTitle {
+  font-size: 13px;
+  font-weight: 650;
+}
+.stand {
+  color: var(--muted);
+  font-size: 11px;
+}
+.demo {
+  color: #166b70;
+  background: #e7f5f2;
+  border: 1px solid #c9e9e2;
+  border-radius: 50px;
+  padding: 6px 11px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #edf1f4;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: #526b7e;
+}
+.content {
+  max-width: 1440px;
+  margin: auto;
+  padding: 38px 40px 32px;
+  min-width: 0;
+  outline: none;
+}
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+  margin-top: 38px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  display: grid;
+  gap: 2px;
+}
+.footer strong {
+  font-weight: 550;
+}
+.menuButton,
+.closeMenu {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menuButton:hover {
+  background: var(--bg);
+}
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  border: 0;
+  max-height: none;
+  height: 100dvh;
+  max-width: none;
+  width: min(330px, 92vw);
+  padding: 0;
+  background: var(--navy);
+  color: white;
+}
+.drawer::backdrop {
+  background: #15243799;
+}
+.drawerInner {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px;
+  height: 100%;
+  overflow-y: auto;
+}
+.drawerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.drawerTop .brand {
+  padding: 2px 5px 36px;
+  font-size: 19px;
+}
+.closeMenu {
+  display: grid;
+  color: white;
+  flex-shrink: 0;
+}
+.skip {
+  position: fixed;
+  left: 16px;
+  top: 8px;
+  z-index: 30;
+  background: #fff;
+  padding: 12px 20px;
+  transform: translateY(-160%);
+  border-radius: 6px;
+  color: var(--ink);
+}
+.skip:focus {
+  transform: translateY(0);
+}
+.notice,
+.offline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 9px;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+.notice {
+  background: var(--soft-teal);
+  color: #185d60;
+  border: 1px solid #b7d9d4;
+}
+.notice span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.notice button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.offline {
+  justify-content: flex-start;
+  background: #fff1de;
+  color: #805319;
+}
+.offline svg {
+  flex-shrink: 0;
+}
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 80px 24px;
+  color: var(--muted);
+}
+.loadingDot {
+  width: 12px;
+  height: 12px;
+  border: 3px solid #c3dfda;
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: turn 1s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1099px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    display: none;
+  }
+  .menuButton {
+    display: grid;
+  }
+  .header {
+    padding: 0 28px;
+  }
+  .content {
+    padding: 32px 28px;
+  }
+}
+@media (max-width: 767px) {
+  .header {
+    height: 68px;
+    padding: 0 12px;
+  }
+  .headerLeft,
+  .headerRight {
+    gap: 8px;
+  }
+  .stand,
+  .avatar {
+    display: none;
+  }
+  .content {
+    padding: 28px 18px;
+  }
+  .headerTitle {
+    font-size: 12px;
+  }
+  .demo {
+    font-size: 9px;
+    padding: 6px 9px;
+  }
+  .footer {
+    margin-top: 30px;
+  }
+  .notice,
+  .offline {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .content {
+    padding: 24px 14px;
+  }
+  .header {
+    padding: 0 8px;
+  }
+}
+
+.sidebar {
+  overflow-y: auto;
+}

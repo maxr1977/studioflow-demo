@@ -1,0 +1,195 @@
+.frame {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+}
+.identity {
+  background: var(--navy);
+  color: white;
+  padding: clamp(24px, 6vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.brand {
+  color: white;
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #c8e6df;
+  color: var(--navy);
+}
+.identity p {
+  max-width: 340px;
+  color: #c6d3dd;
+  font-size: 18px;
+}
+.identity small {
+  color: #b1c3cf;
+}
+.main {
+  min-width: 0;
+  padding: clamp(20px, 5vw, 64px);
+  outline: none;
+}
+.card {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.intro {
+  color: var(--muted);
+  margin-top: 16px;
+}
+.eyebrow {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin: 24px 0;
+}
+.links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.form {
+  display: grid;
+  gap: 18px;
+  padding: 20px 0;
+}
+.form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.field input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #7e919f;
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: white;
+  font-weight: 400;
+}
+.password {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.password input {
+  flex: 1 1 190px;
+}
+.password button {
+  min-height: 44px;
+}
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 400;
+  margin: 0;
+}
+.alert {
+  background: #fff3f0;
+  color: #912f2f;
+  padding: 14px;
+  border: 1px solid #d8a6a0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.success {
+  background: var(--soft-teal);
+  color: #185d60;
+  padding: 14px;
+  border-radius: 8px;
+}
+.sessionBanner {
+  margin: 0;
+  padding: 14px 24px;
+  background: var(--soft-teal);
+  color: #185d60;
+  font-size: 13px;
+}
+.section {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+.section h2 {
+  margin-bottom: 10px;
+}
+.details {
+  overflow-wrap: anywhere;
+}
+.credentials {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 13px;
+}
+.credentials dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.credentials dd {
+  margin: 4px 0 0;
+}
+.card > button {
+  margin-bottom: 12px;
+}
+.field > span {
+  color: var(--danger);
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .frame {
+    display: block;
+  }
+  .identity {
+    padding: 24px;
+    gap: 12px;
+  }
+  .identity p,
+  .identity small {
+    display: none;
+  }
+  .main {
+    padding: 24px 14px;
+  }
+}

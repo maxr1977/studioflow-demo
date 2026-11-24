@@ -1,0 +1,168 @@
+.list {
+  min-width: 0;
+}
+.desktop table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.desktop th {
+  background: #fafbfc;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  font-size: 9px;
+  padding: 12px 20px;
+  white-space: nowrap;
+}
+.desktop td {
+  border-top: 1px solid #edf1f4;
+  padding: 17px 20px;
+  vertical-align: middle;
+}
+.desktop tr:hover td {
+  background: #fbfdfd;
+}
+.title {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+  max-width: 260px;
+  overflow-wrap: anywhere;
+}
+.title:hover,
+.customerLink:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+.code {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+  letter-spacing: 0.2px;
+}
+.customer {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.customerLink {
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.due {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.overdue {
+  display: block;
+  color: var(--danger);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.overdueLabel {
+  display: block;
+  font-size: 9px;
+  font-weight: 650;
+  margin-top: 3px;
+}
+.price {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cards {
+  display: none;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cards li {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+.cardTop .code {
+  margin: 0;
+}
+.cardTitle {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+.cardTitle svg {
+  color: var(--muted);
+}
+.cardFacts {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f4;
+}
+.cardFacts dt {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.cardFacts dd {
+  font-size: 12px;
+  margin: 0;
+}
+.cardFacts > div:last-child {
+  text-align: right;
+}
+.cardFacts > div:first-child {
+  text-align: left;
+}
+@media (max-width: 899px) {
+  .desktop {
+    display: none;
+  }
+  .cards {
+    display: block;
+  }
+  .cards li {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 899px) {
+  .cardTitle {
+    min-height: 44px;
+  }
+  .cards .customerLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.desktop {
+  overflow-x: auto;
+}
+.desktop:focus-visible {
+  outline-offset: -3px;
+}

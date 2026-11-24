@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.cache/
+.sites-runtime/
+.release/
+.playwright-mcp/
+package-lock.json
+DEMO_HANDOFF.md

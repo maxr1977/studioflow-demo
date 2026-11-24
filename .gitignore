@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.cache/
+.sites-runtime/
+.release/
+*.tsbuildinfo
+*.local
+.env*
+
+# Playwright MCP artifacts
+.playwright-mcp/
