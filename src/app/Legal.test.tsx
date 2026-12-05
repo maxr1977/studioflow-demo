@@ -369,11 +369,11 @@ describe('Static entries and release configuration', () => {
   ])('normalizes %s without a network redirect', (path, hash, base, expected) =>
     expect(staticEntryTarget(path, hash, base)).toBe(expected),
   );
-  it('requires a verified root origin and explicit approvals', () => {
+  it('requires a dashboard-assigned Pages origin and explicit approvals before deployment', () => {
     const approved = {
       ...publicInformation,
       siteUrl: 'https://studioflow-demo.pages.dev/',
-      siteUrlVerified: true,
+      assignedPagesHostname: 'studioflow-demo.pages.dev',
       reviewed: true,
       approvedLegalTextSha256: 'a'.repeat(64),
       publicationApproved: true,
@@ -385,7 +385,7 @@ describe('Static entries and release configuration', () => {
     expect(
       releaseBlockers({
         ...approved,
-        siteUrlVerified: false,
+        assignedPagesHostname: null,
         reviewed: false,
         approvedLegalTextSha256: 'invalid',
         publicationApproved: false,
@@ -396,15 +396,31 @@ describe('Static entries and release configuration', () => {
       }),
     ).toEqual([
       'Missing or incomplete public information: name',
-      'Verified HTTPS production origin',
-      'Final review of the imprint, privacy notice and hosting',
-      'Legal assessment of DDG, MStV, GDPR and the Cloudflare and Gmail processing roles',
+      'Dashboard-assigned Pages hostname matching the HTTPS production URL',
+      'Final factual review of the imprint, privacy notice, hosting and Gmail arrangement',
       'Owner approval of the current legal text SHA-256',
       'Explicit owner authorization to publish StudioFlow Demo',
       'Approval of the public source snapshot',
-      'Approval of current Playwright browser QA',
+      'Pre-deployment browser QA of the candidate production build',
       'Rights approval for the source and six local UI images',
     ]);
+  });
+  it.each([
+    ['studioflow-alt.pages.dev', 'https://studioflow-demo.pages.dev/'],
+    [
+      'e5367c1.studioflow-demo.pages.dev',
+      'https://e5367c1.studioflow-demo.pages.dev/',
+    ],
+    ['studioflow-demo.pages.dev', 'http://studioflow-demo.pages.dev/'],
+    ['studioflow-demo.pages.dev', 'https://studioflow-demo.pages.dev:8443/'],
+  ])('rejects a project assignment of %s for %s', (hostname, siteUrl) => {
+    expect(
+      verifiedProductionSiteUrl({
+        ...publicInformation,
+        assignedPagesHostname: hostname,
+        siteUrl,
+      }),
+    ).toBeNull();
   });
   it.each([
     'https://localhost/',

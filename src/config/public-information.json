@@ -1,11 +1,11 @@
 {
   "siteUrl": "https://studioflow-demo.pages.dev/",
-  "siteUrlVerified": false,
-  "reviewed": false,
+  "assignedPagesHostname": "studioflow-demo.pages.dev",
+  "reviewed": true,
   "approvedLegalTextSha256": "dacf316b27af918db1ea45084efce6f04e4b72f1af987080a72f0dac9dda58e9",
-  "publicationApproved": false,
-  "publicSourceApproved": false,
-  "browserQaApproved": false,
+  "publicationApproved": true,
+  "publicSourceApproved": true,
+  "browserQaApproved": true,
   "assetRightsApproved": true,
   "operator": [
     {

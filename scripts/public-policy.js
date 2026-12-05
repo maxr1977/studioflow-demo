@@ -21,6 +21,7 @@ export const rootFiles = new Set([
 ]);
 export const scriptFiles = new Set([
   'scripts/check-release.js',
+  'scripts/verify-live.js',
   'scripts/legal-review.js',
   'scripts/public-audit.js',
   'scripts/public-policy.js',

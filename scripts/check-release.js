@@ -13,9 +13,11 @@ if (
 )
   blockers.push('The legal text SHA-256 differs from the approved value.');
 if (blockers.length) {
-  console.error('Release blocked by the following checks:');
+  console.error('Pre-deployment release blocked by the following checks:');
   for (const blocker of blockers) console.error(`- ${blocker}`);
   process.exitCode = 1;
 } else {
-  console.log('Release configuration checks passed.');
+  console.log(
+    'Pre-deployment release checks passed. Verify the live HTTPS site after deployment.',
+  );
 }
