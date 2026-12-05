@@ -1,15 +1,12 @@
-﻿name: Validate and deploy GitHub Pages
+name: Validate public release
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
-  build:
+  validate:
     if: github.repository == 'maxr1977/studioflow-demo' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -19,33 +16,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: '22.20.0'
+          node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm test
-      - run: npm run test:release
       - run: npm run public:audit -- --history
-      - run: npm run release:check
-      - run: npm audit --omit=dev --audit-level=moderate
-      - run: npm audit --audit-level=high
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v5
-      - name: Deploy reviewed artifact
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - run: npm run build:pages

@@ -1,10 +1,11 @@
 {
-  "siteUrl": "https://maxr1977.github.io/studioflow-demo/",
+  "siteUrl": "https://studioflow-demo.pages.dev/",
+  "siteUrlVerified": false,
   "reviewed": false,
-  "approvedLegalTextSha256": null,
+  "approvedLegalTextSha256": "dacf316b27af918db1ea45084efce6f04e4b72f1af987080a72f0dac9dda58e9",
   "publicationApproved": false,
   "publicSourceApproved": false,
-  "browserQaApproved": true,
+  "browserQaApproved": false,
   "assetRightsApproved": true,
   "operator": [
     {
@@ -34,27 +35,27 @@
     {
       "key": "provider",
       "label": "Hosting",
-      "value": "GitHub Pages; GitHub, Inc. / GitHub B.V. gemäß GitHub General Privacy Statement."
+      "value": "Cloudflare Pages Free, Cloudflare, Inc."
     },
     {
       "key": "logs",
       "label": "Zugriffsdaten",
-      "value": "GitHub dokumentiert die Speicherung von Besucher-IP-Adressen für Sicherheitszwecke. Allgemeine Anbieterangaben nennen außerdem technische Nutzungsdaten; ein vollständiges Pages-Logfeldschema ist nicht bestätigt."
+      "value": "IP-Adresse und technische HTTP-Anfragedaten für Auslieferung, Betrieb und Schutz der Website. Umfang der Protokollierung richtet sich nach dem Dienst und den aktiven Funktionen."
     },
     {
       "key": "retention",
       "label": "Protokollspeicherung",
-      "value": "Keine konkrete Pages-IP-Speicherfrist in den geprüften Informationen genannt; keine erfundene Tageszahl."
+      "value": "Anbieterkriterien: Verarbeitungszweck, Schutz und Betrieb des Dienstes sowie gesetzliche und vertragliche Anforderungen."
     },
     {
       "key": "recipients",
       "label": "Empfänger und Rolle",
-      "value": "GitHub und eingesetzte Dienstleister. Kein kontospezifischer Auftragsverarbeitungsvertrag nachgewiesen."
+      "value": "Cloudflare und eingesetzte Dienstleister; die Rolle richtet sich nach dem jeweiligen Verarbeitungsvorgang."
     },
     {
       "key": "transfers",
       "label": "Übermittlungen",
-      "value": "Internationale Verarbeitung nach Anbieterangaben möglich; keine Zusage ausschließlich europäischer Verarbeitung."
+      "value": "Internationale Verarbeitung möglich. Für Übermittlungen sind je nach Empfänger und Verarbeitung Angemessenheitsbeschlüsse oder geeignete Garantien nach Art. 44 ff. DSGVO maßgeblich."
     },
     {
       "key": "contactProcessing",

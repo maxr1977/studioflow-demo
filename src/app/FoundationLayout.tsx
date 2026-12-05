@@ -4,6 +4,7 @@ import { foundationDe as copy } from '../content/foundation-de';
 import styles from './FoundationLayout.module.css';
 import { routes } from './routes';
 import { LegalLinks } from '../components/LegalLinks';
+import { PrivacyObjectionLink } from '../components/PrivacyObjectionLink';
 
 const links = [
   { to: routes.home, label: copy.home },
@@ -55,6 +56,7 @@ export function FoundationLayout() {
         </nav>
       </header>
       <main ref={main} tabIndex={-1} id="main-content" className={styles.main}>
+        <PrivacyObjectionLink />
         <Outlet />
       </main>
       <footer className={styles.footer}>

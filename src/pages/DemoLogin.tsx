@@ -5,6 +5,7 @@ import { useDemoSession } from '../app/demo-session-context';
 import { routes } from '../app/routes';
 import { InstantDemoButton } from '../components/InstantDemoButton';
 import { LegalLinks } from '../components/LegalLinks';
+import { PrivacyObjectionLink } from '../components/PrivacyObjectionLink';
 import { demoCredentials, sessionDe as copy } from '../content/session-de';
 import ui from '../components/ui.module.css';
 import styles from './DemoLogin.module.css';
@@ -51,6 +52,7 @@ export function DemoLogin() {
           <p className={styles.eyebrow}>{copy.eyebrow}</p>
           <h1 id="demo-login-title">{copy.title}</h1>
           <p className={styles.intro}>{copy.intro}</p>
+          <PrivacyObjectionLink />
           <p className={styles.success}>{copy.boundary}</p>
           {session.session ? (
             <>

@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
-  productionSiteUrl,
-  publicInformation,
   releaseBlockers,
+  verifiedProductionSiteUrl,
 } from '../config/public-information';
 
 const homeDescription =
@@ -17,8 +16,7 @@ function routeInformation(path: string) {
   if (path === '/impressum')
     return {
       title: 'Impressum · StudioFlow Demo',
-      description:
-        'Betreiber- und Kontaktinformationen für StudioFlow Demo. Unvollständige Angaben sind ausdrücklich gekennzeichnet.',
+      description: 'Betreiber- und Kontaktinformationen für StudioFlow Demo.',
     };
   if (path === '/datenschutz')
     return {
@@ -83,7 +81,7 @@ export function PageMetadata() {
   const { pathname } = useLocation();
   useEffect(() => {
     const page = routeInformation(pathname);
-    const url = productionSiteUrl(publicInformation.siteUrl);
+    const url = verifiedProductionSiteUrl();
     const approved = releaseBlockers().length === 0;
     const landing = pathname === '/';
     document.title = page.title;

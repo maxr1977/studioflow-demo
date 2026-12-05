@@ -10,10 +10,13 @@ import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { createDemoSource } from '../data/demo-source';
+import { legalNotice } from '../content/legal-de';
+import { legalReviewText } from '../content/legal-review';
 import { demoCredentials } from '../content/session-de';
 import { staticEntryTarget } from './static-entry';
 import {
   productionSiteUrl,
+  verifiedProductionSiteUrl,
   publicInformation,
   releaseBlockers,
 } from '../config/public-information';
@@ -81,9 +84,14 @@ describe('Public legal information', () => {
     const h = open(path);
     expect(await ready(title)).toBeVisible();
     expect(h.factory).not.toHaveBeenCalled();
-    expect(
-      screen.getByLabelText('Unvollständige rechtliche Angaben'),
-    ).toHaveTextContent('Nicht zur Veröffentlichung freigegeben');
+    const draftNotice = screen.queryByLabelText(
+      'Unvollständige rechtliche Angaben',
+    );
+    if (releaseBlockers().length)
+      expect(draftNotice).toHaveTextContent(
+        'Nicht zur Veröffentlichung freigegeben',
+      );
+    else expect(draftNotice).not.toBeInTheDocument();
     expect(screen.queryByText(/\[OFFEN:/)).not.toBeInTheDocument();
     expect(screen.getByText('Maksym Rechyn')).toBeVisible();
     expect(
@@ -101,6 +109,64 @@ describe('Public legal information', () => {
     expect(
       document.querySelector('link[rel="canonical"]'),
     ).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['/', 'Mehr Überblick. Mehr Zeit für Fotografie.'],
+    ['/login', 'Demo-Zugang'],
+    ['/impressum', 'Impressum'],
+    ['/missing', 'Diese Seite gibt es nicht.'],
+  ])(
+    'links from %s to the separate objection notice without a session',
+    async (path, title) => {
+      const { factory } = open(path);
+      await ready(title);
+      const link = screen.getByRole('link', {
+        name: legalNotice.objection.title,
+      });
+      expect(link).toBeVisible();
+      expect(link).toHaveAttribute('href', '/datenschutz#widerspruch');
+      fireEvent.click(link);
+
+      const notice = await screen.findByRole('region', {
+        name: legalNotice.objection.title,
+      });
+      expect(notice).toHaveFocus();
+      expect(
+        within(notice).getByRole('link', {
+          name: legalNotice.objection.contactLabel,
+        }),
+      ).toHaveAttribute(
+        'href',
+        `mailto:${publicInformation.operator.find((field) => field.key === 'email')?.value}`,
+      );
+      expect(factory).not.toHaveBeenCalled();
+    },
+  );
+
+  it('presents the objection section before other privacy information and includes it in the legal digest', async () => {
+    open('/datenschutz');
+    await ready('Datenschutzerklärung');
+    const notice = screen.getByRole('region', {
+      name: legalNotice.objection.title,
+    });
+    const firstSection = screen.getByRole('heading', {
+      name: '1. Verantwortlicher und Zweck',
+    });
+    expect(
+      notice.compareDocumentPosition(firstSection) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(legalReviewText()).toContain(
+      [
+        legalNotice.objection.title,
+        ...legalNotice.objection.paragraphs,
+        legalNotice.objection.contactLabel,
+      ].join('\n\n'),
+    );
+    expect(
+      legalReviewText().match(/Widerspruchsrecht nach Art\. 21 DSGVO/g),
+    ).toHaveLength(1);
   });
 
   it.each([
@@ -227,7 +293,7 @@ describe('Public legal information', () => {
     ).toBeInTheDocument();
   });
 
-  it('restores landing metadata with the configured project-site URL', async () => {
+  it('restores landing metadata and uses only a verified production origin', async () => {
     open('/datenschutz');
     await ready('Datenschutzerklärung');
     expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute(
@@ -244,14 +310,19 @@ describe('Public legal information', () => {
     expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(
       1,
     );
-    expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
-      'content',
-      publicInformation.siteUrl,
-    );
-    expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute(
-      'content',
-      `${publicInformation.siteUrl}images/studio-dashboard.webp`,
-    );
+    const url = verifiedProductionSiteUrl();
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    if (url) {
+      expect(ogUrl).toHaveAttribute('content', url);
+      expect(ogImage).toHaveAttribute(
+        'content',
+        new URL('images/studio-dashboard.webp', url).href,
+      );
+    } else {
+      expect(ogUrl).not.toBeInTheDocument();
+      expect(ogImage).not.toBeInTheDocument();
+    }
   });
 
   it('keeps legal navigation from reinitializing an already modified source', async () => {
@@ -298,25 +369,42 @@ describe('Static entries and release configuration', () => {
   ])('normalizes %s without a network redirect', (path, hash, base, expected) =>
     expect(staticEntryTarget(path, hash, base)).toBe(expected),
   );
-  it('blocks the real incomplete configuration and placeholder substitutions', () => {
-    expect(releaseBlockers()).not.toContain(
-      'Bestätigte HTTPS-Produktionsadresse',
-    );
-    expect(releaseBlockers()).toContain(
-      'SHA-256-Freigabe der aktuellen Demo-Rechtstexte',
-    );
-    expect(releaseBlockers()).toContain(
-      'Abschließende Prüfung von Impressum, Datenschutz und Hosting',
-    );
-    expect(releaseBlockers()).toContain(
-      'Rechtliche Bewertung: § 5 DDG, § 18 MStV, DSGVO-Interessenabwägung und GitHub-/Gmail-Rollen',
-    );
+  it('requires a verified root origin and explicit approvals', () => {
+    const approved = {
+      ...publicInformation,
+      siteUrl: 'https://studioflow-demo.pages.dev/',
+      siteUrlVerified: true,
+      reviewed: true,
+      approvedLegalTextSha256: 'a'.repeat(64),
+      publicationApproved: true,
+      publicSourceApproved: true,
+      browserQaApproved: true,
+      assetRightsApproved: true,
+    };
+    expect(releaseBlockers(approved)).toEqual([]);
     expect(
       releaseBlockers({
-        ...publicInformation,
+        ...approved,
+        siteUrlVerified: false,
+        reviewed: false,
+        approvedLegalTextSha256: 'invalid',
+        publicationApproved: false,
+        publicSourceApproved: false,
+        browserQaApproved: false,
+        assetRightsApproved: false,
         operator: [{ key: 'name', label: 'Name', value: '[OFFEN: name]' }],
       }),
-    ).toContain('Name');
+    ).toEqual([
+      'Missing or incomplete public information: name',
+      'Verified HTTPS production origin',
+      'Final review of the imprint, privacy notice and hosting',
+      'Legal assessment of DDG, MStV, GDPR and the Cloudflare and Gmail processing roles',
+      'Owner approval of the current legal text SHA-256',
+      'Explicit owner authorization to publish StudioFlow Demo',
+      'Approval of the public source snapshot',
+      'Approval of current Playwright browser QA',
+      'Rights approval for the source and six local UI images',
+    ]);
   });
   it.each([
     'https://localhost/',
@@ -325,6 +413,7 @@ describe('Static entries and release configuration', () => {
     'http://portfolio.de/',
     'https://name:secret@portfolio.de/',
     'https://portfolio.de/?q=1',
+    'https://portfolio.de/studioflow-demo/',
   ])('does not use unsuitable production URL %s', (url) =>
     expect(productionSiteUrl(url)).toBeNull(),
   );

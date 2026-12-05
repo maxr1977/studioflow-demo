@@ -1,38 +1,34 @@
-﻿import { createServer } from 'node:http';
+import { createServer } from 'node:http';
 import { readFileSync, statSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
+
 const root = resolve('dist');
-const base = '/studioflow-demo/';
+const notFoundPage = readFileSync(resolve(root, '404.html'));
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
-  '.txt': 'text/plain',
-  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
 };
+
 createServer((req, res) => {
+  function sendNotFound() {
+    res.writeHead(404, { 'Content-Type': types['.html'] });
+    res.end(req.method === 'HEAD' ? undefined : notFoundPage);
+  }
+  if (!['GET', 'HEAD'].includes(req.method)) return sendNotFound();
   try {
     const pathname = decodeURIComponent(
       new URL(req.url, 'http://localhost').pathname,
     );
-    if (pathname === base.slice(0, -1)) {
-      res.writeHead(308, { Location: base });
-      return res.end();
-    }
-    if (!pathname.startsWith(base) || !['GET', 'HEAD'].includes(req.method)) {
-      res.writeHead(404);
-      return res.end('Not found');
-    }
-    let file = resolve(root, pathname.slice(base.length));
-    if (file !== root && !file.startsWith(root + sep)) {
-      res.writeHead(404);
-      return res.end('Not found');
-    }
+    let file = resolve(root, '.' + pathname);
+    if (file !== root && !file.startsWith(root + sep)) return sendNotFound();
+
     if (statSync(file).isDirectory()) {
       if (!pathname.endsWith('/')) {
-        res.writeHead(308, { Location: pathname + '/' });
+        res.writeHead(308, { Location: encodeURI(pathname) + '/' });
         return res.end();
       }
       file = resolve(file, 'index.html');
@@ -44,11 +40,8 @@ createServer((req, res) => {
     });
     res.end(req.method === 'HEAD' ? undefined : body);
   } catch {
-    res.writeHead(404);
-    res.end('Not found');
+    sendNotFound();
   }
 }).listen(5175, '127.0.0.1', () =>
-  console.log(
-    'Static production QA: http://127.0.0.1:5175/studioflow-demo/ (no SPA rewrites)',
-  ),
+  console.log('Static production preview: http://127.0.0.1:5175/'),
 );

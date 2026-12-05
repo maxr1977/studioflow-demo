@@ -1,7 +1,7 @@
 ﻿import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { auditFiles, permitted, findings, isNoreply } from './public-policy.js';
+import { auditFiles, permitted, findings } from './public-policy.js';
 const root = process.cwd();
 const { files, issues } = auditFiles(root);
 if (process.argv.includes('--history')) {
@@ -30,12 +30,22 @@ if (process.argv.includes('--history')) {
         git(['show', '-s', '--format=%B', commit]),
       ),
     );
-    const identities = git(['show', '-s', '--format=%ae%n%ce', commit])
+    const identities = git([
+      'show',
+      '-s',
+      '--format=%an <%ae>%n%cn <%ce>',
+      commit,
+    ])
       .trim()
       .split(/\r?\n/);
-    if (!identities.every(isNoreply))
+    const expected =
+      'Maksym Rechyn <95307588+maxr1977@users.noreply.github.com>';
+    if (
+      identities.length !== 2 ||
+      !identities.every((identity) => identity === expected)
+    )
       issues.push(
-        `${commit.slice(0, 8)}: non-noreply identity (values withheld)`,
+        `${commit.slice(0, 8)}: unexpected public author or committer identity (values withheld)`,
       );
     for (const path of git(['ls-tree', '-r', '--name-only', commit])
       .trim()

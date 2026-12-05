@@ -3,6 +3,7 @@ import { resolve, relative, sep } from 'node:path';
 export const rootFiles = new Set([
   '.gitignore',
   '.npmrc',
+  '.node-version',
   '.prettierignore',
   '.prettierrc.json',
   '.prettierrc',
@@ -37,7 +38,8 @@ export function permitted(path) {
   if (
     rootFiles.has(path) ||
     scriptFiles.has(path) ||
-    path === '.github/workflows/deploy.yml'
+    path === '.github/workflows/deploy.yml' ||
+    path === 'docs/CLOUDFLARE_PAGES.md'
   )
     return true;
   if (/^src\/(?:[\w.-]+\/)*[\w.-]+\.(?:ts|tsx|css|json|svg)$/.test(path))
@@ -93,6 +95,8 @@ export function findings(path, text) {
   ];
   for (const [rule, pattern] of patterns)
     if (pattern.test(text)) result.push(`${path}: ${rule}`);
+  if (/\.md$/i.test(path) && /\p{Script=Cyrillic}/u.test(text))
+    result.push(`${path}: Cyrillic text in public documentation`);
   return result;
 }
 export function auditFiles(root) {
@@ -105,5 +109,3 @@ export function auditFiles(root) {
   }
   return { files, issues };
 }
-export const isNoreply = (value) =>
-  /^[^\s<>]+@users\.noreply\.github\.com$/i.test(value);

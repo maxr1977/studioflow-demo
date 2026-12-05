@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { routes } from '../app/routes';
+import { privacyObjectionId, routes } from '../app/routes';
 import { useDemoSession } from '../app/demo-session-context';
 import { demoReturnPath } from '../app/demo-routing';
 import { LegalLinks } from '../components/LegalLinks';
+import { PrivacyObjectionLink } from '../components/PrivacyObjectionLink';
 import {
   publicInformation as info,
   releaseBlockers,
@@ -46,16 +47,14 @@ function Imprint() {
         ))}
       </section>
       <section>
-        <h2>Zur Demonstration</h2>
+        <h2>{legalNotice.demoHeading}</h2>
         <p>
-          Die Kunden und Aufträge sind fiktive Beispieldaten. Der Demo-Login
-          erstellt kein Konto. Informationen zur lokalen Datenverarbeitung und
-          zum Hosting finden Sie in der{' '}
+          {legalNotice.demoText}{' '}
           <Link to={routes.privacy}>Datenschutzerklärung</Link>.
         </p>
       </section>
       <section>
-        <h2>Gesetzliche Grundlagen</h2>
+        <h2>{legalNotice.imprintSourcesHeading}</h2>
         <ul>
           {legalNotice.sources.slice(0, 2).map((source) => (
             <li key={source.url}>
@@ -82,7 +81,7 @@ function Privacy() {
         </section>
       ))}
       <section>
-        <h2>Quellen und weitere Informationen</h2>
+        <h2>{legalNotice.privacySourcesHeading}</h2>
         <ul>
           {legalNotice.sources.slice(2).map((source) => (
             <li key={source.url}>
@@ -110,10 +109,20 @@ export function LegalPage({ page }: { page: 'impressum' | 'privacy' }) {
       : null,
   );
   const main = useRef<HTMLElement>(null);
+  const objection = useRef<HTMLElement>(null);
+  const showObjection =
+    page === 'privacy' && location.hash === `#${privacyObjectionId}`;
+  const contactEmail = info.operator.find(
+    (field) => field.key === 'email',
+  )?.value;
   useEffect(() => {
+    if (showObjection && objection.current) {
+      objection.current.focus();
+      return;
+    }
     window.scrollTo({ top: 0 });
     main.current?.focus({ preventScroll: true });
-  }, [page]);
+  }, [page, showObjection]);
   const blocked = releaseBlockers().length > 0;
   return (
     <div className={styles.layout}>
@@ -145,9 +154,30 @@ export function LegalPage({ page }: { page: 'impressum' | 'privacy' }) {
         <h1>{page === 'impressum' ? 'Impressum' : 'Datenschutzerklärung'}</h1>
         <p className={styles.intro}>
           {page === 'impressum'
-            ? 'Betreiber und Kontakt dieser Portfolio-Demonstration.'
-            : 'Informationen zum Umgang mit Daten beim Besuch dieser Website.'}
+            ? legalNotice.imprintIntro
+            : legalNotice.privacyIntro}
         </p>
+        {page === 'privacy' ? (
+          <section
+            ref={objection}
+            id={privacyObjectionId}
+            aria-labelledby="objection-title"
+            className={styles.objection}
+            tabIndex={-1}
+          >
+            <h2 id="objection-title">{legalNotice.objection.title}</h2>
+            {legalNotice.objection.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            {contactEmail && (
+              <a href={`mailto:${contactEmail}`}>
+                {legalNotice.objection.contactLabel}
+              </a>
+            )}
+          </section>
+        ) : (
+          <PrivacyObjectionLink />
+        )}
         {blocked && (
           <aside
             className={styles.warning}
@@ -155,12 +185,9 @@ export function LegalPage({ page }: { page: 'impressum' | 'privacy' }) {
           >
             <strong>Entwurf · Nicht zur Veröffentlichung freigegeben</strong>
             <p>
-              Die Betreiberangaben wurden mit dem Hauptportfolio abgeglichen.
-              Die angepassten Rechtstexte dieser Demo warten noch auf die
-              ausdrückliche Freigabe des Inhabers. Die Veröffentlichung ist
-              weiterhin gesperrt. Diese Fassung ist zur Veröffentlichung
-              vorbereitet; eine Bereitstellung auf GitHub Pages ist damit nicht
-              bestätigt.
+              Diese Fassung wurde für Cloudflare Pages vorbereitet. Der
+              öffentliche Betrieb und die Freigabe dieser Fassung sind noch
+              nicht bestätigt.
             </p>
           </aside>
         )}

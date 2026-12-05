@@ -29,20 +29,8 @@ if (
   throw Error('Unsafe .release directory.');
 const files = listFiles(source).filter(permitted);
 const manifest = [];
-// The private workspace supplies a curated README. A clean public checkout can
-// re-export itself, but a private tree without the template must fail closed.
-const readme = existsSync('docs/PUBLIC_README.md')
-  ? readFileSync('docs/PUBLIC_README.md')
-  : (() => {
-      if (auditFiles(source).issues.length)
-        throw Error(
-          'Missing public README template in a non-public source tree.',
-        );
-      return readFileSync('README.md');
-    })();
 const payloads = files.map((path) => {
-  const body =
-    path === 'README.md' ? readme : readFileSync(resolve(source, path));
+  const body = readFileSync(resolve(source, path));
   const issues = /\.webp$/.test(path)
     ? []
     : findings(path, body.toString('utf8'));
@@ -61,6 +49,6 @@ writeFileSync(
   manifest.join('\n') + '\n',
   { flag: 'wx' },
 );
-console.log(
-  `Prepared ${files.length} allowlisted files at ${destination}. No Git history, Git init, remote, push or deploy.`,
-);
+const { issues } = auditFiles(destination);
+if (issues.length) throw Error(issues.join('\n'));
+console.log(`Prepared ${files.length} allowlisted files at ${destination}.`);

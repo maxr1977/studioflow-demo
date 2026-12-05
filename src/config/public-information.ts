@@ -7,6 +7,7 @@ export interface InformationField {
 }
 export interface PublicInformation {
   siteUrl: string | null;
+  siteUrlVerified: boolean;
   reviewed: boolean;
   approvedLegalTextSha256?: string | null;
   publicationApproved?: boolean;
@@ -29,6 +30,7 @@ export function productionSiteUrl(value: string | null): string | null {
       url.password ||
       url.search ||
       url.hash ||
+      url.pathname !== '/' ||
       url.hostname === 'localhost' ||
       /^(?:\d{1,3}\.){3}\d{1,3}$/.test(url.hostname) ||
       url.hostname.endsWith('.localhost') ||
@@ -42,6 +44,12 @@ export function productionSiteUrl(value: string | null): string | null {
   }
 }
 
+export function verifiedProductionSiteUrl(
+  config: PublicInformation = publicInformation,
+): string | null {
+  return config.siteUrlVerified ? productionSiteUrl(config.siteUrl) : null;
+}
+
 export function releaseBlockers(
   config: PublicInformation = publicInformation,
 ): string[] {
@@ -51,28 +59,24 @@ export function releaseBlockers(
         !field.value?.trim() ||
         /\[|\]|PLATZHALTER|TODO|AUSFÜLLEN/i.test(field.value),
     )
-    .map((field) => field.label);
-  if (!productionSiteUrl(config.siteUrl))
-    missing.push('Bestätigte HTTPS-Produktionsadresse');
+    .map((field) => `Missing or incomplete public information: ${field.key}`);
+  if (!verifiedProductionSiteUrl(config))
+    missing.push('Verified HTTPS production origin');
   if (!config.reviewed) {
     missing.push(
-      'Abschließende Prüfung von Impressum, Datenschutz und Hosting',
-      'Rechtliche Bewertung: § 5 DDG, § 18 MStV, DSGVO-Interessenabwägung und GitHub-/Gmail-Rollen',
+      'Final review of the imprint, privacy notice and hosting',
+      'Legal assessment of DDG, MStV, GDPR and the Cloudflare and Gmail processing roles',
     );
   }
-  if (!config.approvedLegalTextSha256)
-    missing.push('SHA-256-Freigabe der aktuellen Demo-Rechtstexte');
+  if (!/^[a-f0-9]{64}$/.test(config.approvedLegalTextSha256 ?? ''))
+    missing.push('Owner approval of the current legal text SHA-256');
   if (!config.publicationApproved)
-    missing.push(
-      'Ausdrückliche Veröffentlichungserlaubnis für StudioFlow Demo',
-    );
+    missing.push('Explicit owner authorization to publish StudioFlow Demo');
   if (!config.publicSourceApproved)
-    missing.push('Review des sauberen öffentlichen Quellstands');
+    missing.push('Approval of the public source snapshot');
   if (!config.browserQaApproved)
-    missing.push('Abgeschlossene aktuelle Playwright-Browserprüfung');
+    missing.push('Approval of current Playwright browser QA');
   if (!config.assetRightsApproved)
-    missing.push(
-      'Freigabe der sechs lokalen UI-Bilddateien und des Quellstands',
-    );
+    missing.push('Rights approval for the source and six local UI images');
   return missing;
 }

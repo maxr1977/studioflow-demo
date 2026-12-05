@@ -1,21 +1,20 @@
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import {
-  productionSiteUrl,
-  publicInformation,
+  verifiedProductionSiteUrl,
   releaseBlockers,
 } from './src/config/public-information.ts';
 
 export default defineConfig({
-  // GitHub Pages project site; HashRouter handles application routes.
-  base: '/studioflow-demo/',
+  base: '/',
   plugins: [
     react(),
     {
       name: 'studioflow-static-legal-entries',
       enforce: 'post',
       transformIndexHtml(html) {
-        const url = productionSiteUrl(publicInformation.siteUrl);
+        const url = verifiedProductionSiteUrl();
         let result = html.replace(
           'content="noindex,follow"',
           `content="${releaseBlockers().length ? 'noindex,follow' : 'index,follow'}"`,
@@ -41,11 +40,18 @@ export default defineConfig({
           typeof entry.source !== 'string'
         )
           throw new Error('Missing production HTML entry.');
+        this.emitFile({
+          type: 'asset',
+          fileName: 'THIRD_PARTY_NOTICES.txt',
+          source: readFileSync(
+            new URL('./THIRD_PARTY_NOTICES.txt', import.meta.url),
+          ),
+        });
         for (const [path, title, description] of [
           [
             'impressum',
             'Impressum',
-            'Betreiber- und Kontaktinformationen für StudioFlow Demo. Unvollständige Angaben sind ausdrücklich gekennzeichnet.',
+            'Betreiber- und Kontaktinformationen für StudioFlow Demo.',
           ],
           [
             'datenschutz',
@@ -54,7 +60,6 @@ export default defineConfig({
           ],
         ] as const) {
           const html = entry.source
-            .replaceAll('="./', '="../')
             .replace(
               /<title>.*?<\/title>/s,
               `<title>${title} · StudioFlow Demo</title>`,

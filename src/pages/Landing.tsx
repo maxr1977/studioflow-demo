@@ -5,6 +5,7 @@ import { routes } from '../app/routes';
 import { Icon } from '../components/Icon';
 import { InstantDemoButton } from '../components/InstantDemoButton';
 import { LegalLinks } from '../components/LegalLinks';
+import { PrivacyObjectionLink } from '../components/PrivacyObjectionLink';
 import { trapDialogFocus } from '../components/dialog-focus';
 import { StatusBadge } from '../components/ui';
 import { landingDe as copy } from '../content/landing-de';
@@ -251,6 +252,7 @@ export function Landing() {
             Mehr Überblick.
             <br /> Mehr Zeit für <span>Fotografie.</span>
           </h1>
+          <PrivacyObjectionLink />
           <div className={styles.heroBottom}>
             <p>
               Kunden, Aufträge und Fristen an einem Ort. StudioFlow bringt

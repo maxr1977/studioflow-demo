@@ -8,13 +8,10 @@ import './styles/global.css';
 const root = document.getElementById('root');
 if (!root) throw new Error('Application root is missing.');
 
-// Both dev /src/main.tsx and production /assets/index-*.js live one level
-// beneath the site base. This also works beneath a static-hosting subpath.
-const siteBase = new URL(/* @vite-ignore */ '../', import.meta.url).pathname;
 const directEntry = staticEntryTarget(
   location.pathname,
   location.hash,
-  siteBase,
+  import.meta.env.BASE_URL,
 );
 if (directEntry) window.history.replaceState(null, '', directEntry);
 

@@ -16,3 +16,13 @@
 .links a[aria-current='page'] {
   font-weight: 750;
 }
+.objectionLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

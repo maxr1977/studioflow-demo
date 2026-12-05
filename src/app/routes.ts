@@ -1,12 +1,15 @@
 const app = '/app';
 const orders = `${app}/orders`;
 const customers = `${app}/customers`;
+const privacy = '/datenschutz';
+export const privacyObjectionId = 'widerspruch';
 
 export const routes = {
   home: '/',
   login: '/login',
   impressum: '/impressum',
-  privacy: '/datenschutz',
+  privacy,
+  privacyObjection: `${privacy}#${privacyObjectionId}`,
   dashboard: app,
   orders,
   newOrder: `${orders}/new`,

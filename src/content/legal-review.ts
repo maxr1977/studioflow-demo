@@ -11,16 +11,28 @@ export function legalReviewText(): string {
       ),
       legalNotice.updated,
       'IMPRESSUM',
+      legalNotice.imprintIntro,
       legalNotice.imprintHeading,
       ...legalNotice.imprint,
-      'Zur Demonstration: Die Kunden und Aufträge sind fiktive Beispieldaten. Der Demo-Login erstellt kein Konto.',
+      legalNotice.demoHeading,
+      `${legalNotice.demoText} Datenschutzerklärung.`,
+      legalNotice.imprintSourcesHeading,
+      ...legalNotice.sources
+        .slice(0, 2)
+        .map((source) => `${source.label}: ${source.url}`),
       'DATENSCHUTZERKLÄRUNG',
+      legalNotice.privacyIntro,
+      legalNotice.objection.title,
+      ...legalNotice.objection.paragraphs,
+      legalNotice.objection.contactLabel,
       ...legalNotice.privacy.flatMap((section) => [
         section.title,
         ...section.paragraphs,
       ]),
-      'QUELLEN',
-      ...legalNotice.sources.map((source) => `${source.label}: ${source.url}`),
+      legalNotice.privacySourcesHeading,
+      ...legalNotice.sources
+        .slice(2)
+        .map((source) => `${source.label}: ${source.url}`),
     ].join('\n\n') + '\n'
   );
 }
