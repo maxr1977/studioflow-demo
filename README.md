@@ -1,6 +1,8 @@
 # StudioFlow Demo
 
-StudioFlow Demo is a German-language frontend portfolio project for a fictional photography studio. It demonstrates application design and frontend engineering with React, TypeScript and Vite. The interface covers a studio dashboard, customer management and an order workflow.
+[**Open the live demo on Cloudflare Pages**](https://studioflow-demo.pages.dev/)
+
+StudioFlow Demo is a German-language frontend demonstration for a fictional photography studio, built with React, TypeScript and Vite. Explore a studio dashboard, customer management and order workflows using fictional data. The demo runs entirely in the browser without a backend, real authentication or user accounts.
 
 ## Key features
 
@@ -78,15 +80,11 @@ Run `npm run check` and `npm run test:release`. After a production build, use `n
 
 ## Deployment
 
-Deployment is pending. Cloudflare Pages Free is the target, with Git integration from `main`, the React (Vite) preset, output directory `dist` and base path `/`. See [Cloudflare Pages deployment](docs/CLOUDFLARE_PAGES.md).
+The live demo runs on Cloudflare Pages Free. Git integration builds the React (Vite) project from `main`, serves `dist` and uses `/` as the base path. See the [Cloudflare Pages deployment guide](docs/CLOUDFLARE_PAGES.md).
 
 ## Privacy and security notes
 
 The application code uses local assets and system fonts. It does not integrate analytics, advertising, tracking scripts or persistent business storage. The German Datenschutz page describes hosting and voluntary email contact. Third-party runtime license notices are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
-
-## Limitations of the demo
-
-StudioFlow Demo is a portfolio showcase. Real authentication, a production customer database and backend services are outside the project scope.
 
 ## Author
 
